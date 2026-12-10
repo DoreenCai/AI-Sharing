@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Devin — Your Dedicated AI Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Section 1: Title Slide */
+        #section-1 {
+            background-color: #0a192f;
+            background-image: url('phototune.ai_1790326227.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        #section-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: linear-gradient(135deg,
+                rgba(10,25,47,0.90) 0%,
+                rgba(20,50,90,0.75) 50%,
+                rgba(15,33,53,0.85) 100%);
+        }
+
+        #section-1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(ellipse at 50% 30%, rgba(42,127,255,0.08), transparent 60%);
+        }
+
+        #section-1 .slide-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 22%;
+            text-align: center;
+            color: #fff;
+        }
+
+        #section-1 h1 {
+            font-size: calc(3.5rem * var(--slide-scale));
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+            margin: 0;
+        }
+
+        #section-1 .subtitle {
+            font-size: calc(1.4rem * var(--slide-scale));
+            font-weight: 300;
+            color: rgba(255,255,255,0.80);
+            margin-top: calc(10px * var(--slide-scale));
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        #section-1 .tagline {
+            font-size: calc(1.05rem * var(--slide-scale));
+            font-weight: 400;
+            color: rgba(255,255,255,0.50);
+            margin-top: calc(18px * var(--slide-scale));
+            font-style: italic;
+        }
+
+        #section-1 .get-started-btn {
+            margin-top: calc(32px * var(--slide-scale));
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,0.30);
+            color: rgba(255,255,255,0.8);
+            border-radius: 30px;
+            padding: calc(10px * var(--slide-scale)) calc(32px * var(--slide-scale));
+            font-size: calc(0.95rem * var(--slide-scale));
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        #section-1 .get-started-btn:hover {
+            background: rgba(255,255,255,0.10);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        #section-1 .signature {
+            position: absolute;
+            z-index: 2;
+            bottom: 28px;
+            right: calc(80px * var(--slide-scale));
+            font-size: calc(1rem * var(--slide-scale));
+            font-weight: 400;
+            color: rgba(255,255,255,0.50);
+            letter-spacing: 0.04em;
+        }
+
+        /* Section 2: What is Devin */
+        .slide-2 { background: #f5f7fa; }
+        .s2-inner {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center;
+            padding-top: 4%;
+        }
+        .s2-title { text-align: center; }
+        .s2-title h2 {
+            font-size: calc(2rem * var(--slide-scale));
+            font-weight: 700; color: #1a3a5c; margin: 0;
+        }
+        .s2-title p {
+            font-size: calc(0.85rem * var(--slide-scale));
+            color: #888; margin-top: calc(4px * var(--slide-scale));
+        }
+        /* ===== SPECTRUM BAR ===== */
+        .s2-spectrum-card {
+            width: 75%; background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: calc(8px * var(--slide-scale));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            padding: calc(18px * var(--slide-scale)) calc(28px * var(--slide-scale));
+            margin-top: 3.5%;
+        }
+        .s2-axis {
+            display: flex; justify-content: space-between;
+            padding-left: calc(80px * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+            font-size: calc(0.6rem * var(--slide-scale));
+            color: #888; font-weight: 500;
+        }
+        .s2-bar-row {
+            display: flex; align-items: center;
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+        .s2-bar-row:last-child { margin-bottom: 0; }
+        .s2-bar-label {
+            width: calc(80px * var(--slide-scale));
+            font-size: calc(0.65rem * var(--slide-scale));
+            font-weight: 600; color: #888;
+            text-align: right;
+            padding-right: calc(12px * var(--slide-scale));
+            flex-shrink: 0;
+        }
+        .devin-label { color: #1a3a5c !important; font-weight: 700 !important; }
+        .s2-bar-track {
+            flex: 1; height: calc(9px * var(--slide-scale)); position: relative;
+        }
+        .s2-bar {
+            height: 100%; border-radius: 999px; position: relative;
+        }
+        .s2-bar::before {
+            content: ''; position: absolute; left: -2px; top: 50%;
+            transform: translateY(-50%);
+            width: calc(13px * var(--slide-scale));
+            height: calc(13px * var(--slide-scale));
+            border-radius: 50%; background: inherit;
+        }
+        .bar-ask {
+            width: 30%;
+            background: linear-gradient(90deg, #a0c4e8, #7ab0e0);
+            mask-image: linear-gradient(90deg, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, black 60%, transparent 100%);
+        }
+        .bar-cop {
+            width: 60%;
+            background: linear-gradient(90deg, #7ab0e0, #5a9fd4);
+            mask-image: linear-gradient(90deg, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, black 70%, transparent 100%);
+        }
+        .bar-dev {
+            width: 100%;
+            height: calc(11px * var(--slide-scale)) !important;
+            background: linear-gradient(90deg, #2a7fff, #1a5fd0, #1a3a5c);
+            box-shadow: 0 2px 8px rgba(42,127,255,0.20);
+        }
+        .bar-dev::after {
+            content: ''; position: absolute; right: -2px; top: 50%;
+            transform: translateY(-50%);
+            width: calc(13px * var(--slide-scale));
+            height: calc(13px * var(--slide-scale));
+            border-radius: 50%; background: #1a3a5c;
+        }
+        /* ===== CARDS ROW ===== */
+        .s2-cards-row {
+            display: flex; justify-content: center;
+            align-items: flex-start;
+            gap: calc(120px * var(--slide-scale));
+            margin-top: 7%;
+            width: 90%;
+        }
+        .s2-card-group {
+            position: relative;
+            display: flex; flex-direction: column; align-items: center;
+            width: calc(290px * var(--slide-scale));
+        }
+        .s2-card {
+            width: 100%;
+            padding: calc(20px * var(--slide-scale));
+            border-radius: calc(10px * var(--slide-scale));
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: calc(115px * var(--slide-scale));
+            text-align: center;
+        }
+        .s2-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+        }
+        .card-ask {
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-top: 3px solid #7ab0e0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .card-dev {
+            background: linear-gradient(135deg, #1a3a5c, #1a4f7a);
+            box-shadow: 0 4px 16px rgba(26,58,92,0.25);
+        }
+        .card-ask .s2-card-name { color: #1a3a5c; }
+        .card-dev .s2-card-name { color: #fff; }
+        .s2-card-name {
+            font-size: calc(0.9rem * var(--slide-scale)); font-weight: 700;
+        }
+        .card-ask .s2-card-action { color: #2a7fff; }
+        .card-dev .s2-card-action { color: #7abfff; }
+        .s2-card-action {
+            font-size: calc(0.8rem * var(--slide-scale)); font-weight: 600;
+            margin-top: calc(5px * var(--slide-scale));
+        }
+        .card-ask .s2-card-desc { color: #999; }
+        .card-dev .s2-card-desc { color: rgba(255,255,255,0.55); }
+        .s2-card-desc {
+            font-size: calc(0.65rem * var(--slide-scale)); font-weight: 400;
+            margin-top: calc(4px * var(--slide-scale));
+        }
+        /* ===== FLOATING ICONS around AskDell card (LEFT side) ===== */
+        .float-left {
+            position: absolute;
+            left: calc(-55px * var(--slide-scale));
+            top: 0;
+            height: 100%;
+            width: calc(45px * var(--slide-scale));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .float-icon {
+            display: block;
+            font-size: calc(1.6rem * var(--slide-scale));
+            opacity: 0.6;
+        }
+        .fi-1 { transform: rotate(-10deg); }
+        .fi-2 { transform: rotate(5deg); }
+        .fi-3 { transform: rotate(-8deg); }
+        /* ===== TOOL NODES around Devin card (RIGHT side, arc shape) ===== */
+        .card-group-devin { position: relative; }
+        .float-right {
+            position: absolute;
+            right: calc(-95px * var(--slide-scale));
+            top: calc(-25px * var(--slide-scale));
+            height: calc(100% + 55px * var(--slide-scale));
+            width: calc(82px * var(--slide-scale));
+        }
+        .tool-node {
+            position: absolute;
+            display: flex; flex-direction: column; align-items: center;
+            gap: calc(2px * var(--slide-scale));
+        }
+        /* ARC positions — nodes curve outward then back */
+        .tn-1 { top: -12%; left: 0%; }
+        .tn-2 { top: 10%; left: 50%; }
+        .tn-3 { top: 40%; left: 68%; }
+        .tn-4 { top: 70%; left: 50%; }
+        .tn-5 { top: 97%; left: 0%; }
+        .tc-outlook { background: #0078d4; }
+        .tc-teams   { background: #6264a7; }
+        .tc-files   { background: #e5a21b; }
+        .tc-excel   { background: #217346; }
+        .tc-web     { background: #2a9d8f; }
+        .tn-circle {
+            width: calc(36px * var(--slide-scale));
+            height: calc(36px * var(--slide-scale));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .tn-name {
+            font-size: calc(0.35rem * var(--slide-scale));
+            color: #888; font-weight: 500;
+            margin-top: calc(2px * var(--slide-scale));
+        }
+        /* All icons are sized relative to --slide-scale */
+        /* OUTLOOK - envelope shape */
+        .icon-outlook {
+            position: relative;
+            width: calc(16px * var(--slide-scale));
+            height: calc(12px * var(--slide-scale));
+        }
+        .env-body {
+            width: 100%; height: 100%;
+            background: #fff;
+            border-radius: 1px;
+        }
+        .env-flap {
+            position: absolute; top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: calc(8px * var(--slide-scale)) solid transparent;
+            border-right: calc(8px * var(--slide-scale)) solid transparent;
+            border-top: calc(7px * var(--slide-scale)) solid #fff;
+            opacity: 0.8;
+        }
+        /* TEAMS - two overlapping squares */
+        .icon-teams {
+            position: relative;
+            width: calc(16px * var(--slide-scale));
+            height: calc(14px * var(--slide-scale));
+        }
+        .tm-box {
+            position: absolute;
+            border: calc(1.5px * var(--slide-scale)) solid #fff;
+            border-radius: 2px;
+        }
+        .tm-back {
+            width: calc(11px * var(--slide-scale));
+            height: calc(11px * var(--slide-scale));
+            top: 0; right: 0;
+            opacity: 0.5;
+        }
+        .tm-front {
+            width: calc(11px * var(--slide-scale));
+            height: calc(11px * var(--slide-scale));
+            bottom: 0; left: 0;
+        }
+        /* FILES - folder with tab */
+        .icon-files {
+            position: relative;
+            width: calc(16px * var(--slide-scale));
+            height: calc(12px * var(--slide-scale));
+        }
+        .fl-body {
+            width: 100%; height: 80%;
+            background: #fff;
+            border-radius: 1px;
+            position: absolute; bottom: 0;
+        }
+        .fl-fold {
+            width: 40%; height: calc(3px * var(--slide-scale));
+            background: #fff;
+            border-radius: 1px 1px 0 0;
+            position: absolute; top: 0; left: 0;
+        }
+        /* EXCEL - 2x2 grid */
+        .icon-excel {
+            position: relative;
+            width: calc(14px * var(--slide-scale));
+            height: calc(14px * var(--slide-scale));
+        }
+        .xl-grid {
+            width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: calc(2px * var(--slide-scale));
+        }
+        .xl-grid::before,
+        .xl-grid::after {
+            content: '';
+            background: #fff;
+            border-radius: 1px;
+        }
+        /* Need 4 cells, use additional pseudo-elements on parent */
+        .icon-excel::before,
+        .icon-excel::after {
+            content: '';
+            position: absolute;
+            width: calc(5.5px * var(--slide-scale));
+            height: calc(5.5px * var(--slide-scale));
+            background: #fff;
+            border-radius: 1px;
+        }
+        .icon-excel::before { top: 0; right: 0; }
+        .icon-excel::after { bottom: 0; left: 0; }
+        .xl-grid::before { position: absolute; top: 0; left: 0; }
+        .xl-grid::after { position: absolute; bottom: 0; right: 0; }
+        /* WEB - globe (circle with cross lines) */
+        .icon-web {
+            position: relative;
+            width: calc(14px * var(--slide-scale));
+            height: calc(14px * var(--slide-scale));
+        }
+        .wb-globe {
+            width: 100%; height: 100%;
+            border: calc(1.5px * var(--slide-scale)) solid #fff;
+            border-radius: 50%;
+            position: relative;
+        }
+        .wb-globe::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(1.5px * var(--slide-scale));
+            height: 100%;
+            background: #fff;
+        }
+        .wb-globe::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: calc(1.5px * var(--slide-scale));
+            width: 100%;
+            background: #fff;
+        }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .float-left, .float-right { display: none; }
+            .s2-cards-row { flex-direction: column; align-items: center; gap: calc(20px * var(--slide-scale)); }
+        }
+
+        /* ===== NAVIGATION DOTS ===== */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(80, 80, 80, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot:hover {
+            background-color: rgba(80, 80, 80, 0.7);
+        }
+
+        .nav-dot.active {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(42, 127, 255, 0.8);
+        }
+
+        /* ===== SCROLL-DOWN ARROW ===== */
+        .scroll-down-arrow {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border: 1.5px solid rgba(80,80,80,0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .scroll-down-arrow:hover {
+            border-color: rgba(80,80,80,0.5);
+            transform: scale(1.08);
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Hide scroll-down arrow on Section 1 and last slide */
+        #section-1 .scroll-down-arrow {
+            display: none;
+        }
+
+        .slide:last-child .scroll-down-arrow {
+            display: none;
+        }
+
+        /* Section 3: Use Case 1 - Jira Dashboard */
+        #section-5 {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+            margin-top: 0 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-5 .section-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 4%;
+            overflow: hidden;
+        }
+
+        #section-5 .use-case-header {
+            margin-bottom: 20px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        #section-5 .use-case-header .icon {
+            font-size: calc(2.5rem * var(--slide-scale));
+        }
+
+        #section-5 .use-case-header h2 {
+            font-size: calc(1.8rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-5 .use-case-header p {
+            font-size: calc(1rem * var(--slide-scale));
+            color: #666;
+        }
+
+        #section-5 .subsection {
+            margin-bottom: calc(20px * var(--slide-scale));
+            margin-top: calc(10px * var(--slide-scale));
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px 50px;
+            border: 1.5px solid rgba(0,0,0,0.08);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.6);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-5 .subsection h3 {
+            font-size: calc(1.3rem * var(--slide-scale));
+            margin-bottom: calc(15px * var(--slide-scale));
+        }
+
+        #section-5 .flow-diagram {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: calc(20px * var(--slide-scale)) 0;
+            margin-left: auto;
+            margin-right: auto;
+            gap: calc(15px * var(--slide-scale));
+        }
+
+        #section-5 .flow-step {
+            padding: calc(15px * var(--slide-scale));
+            min-width: calc(120px * var(--slide-scale));
+            width: auto !important;
+            display: inline-flex !important;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #section-5 .flow-step .icon {
+            font-size: calc(1.5rem * var(--slide-scale));
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-5 .flow-step p {
+            font-size: calc(0.8rem * var(--slide-scale));
+        }
+
+        #section-5 .flow-arrow {
+            font-size: calc(1.5rem * var(--slide-scale));
+        }
+
+        #section-5 .devin-work-group {
+            padding: calc(20px * var(--slide-scale)) calc(25px * var(--slide-scale));
+            margin: 0 calc(10px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-5 .devin-group-label {
+            position: absolute;
+            top: calc(-40px * var(--slide-scale));
+            left: 50%;
+            transform: translateX(-50%);
+            background: none !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            color: #1a3a5c;
+            font-size: calc(1.4rem * var(--slide-scale));
+            font-weight: 900;
+            white-space: nowrap;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        #section-5 .devin-group-content {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: calc(15px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-5 .devin-group-content .flow-step {
+            min-width: calc(175px * var(--slide-scale));
+            width: calc(175px * var(--slide-scale));
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #section-5 .devin-group-content .flow-arrow {
+            display: inline-block !important;
+            width: auto !important;
+            flex-shrink: 0;
+        }
+
+        #section-5 .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-5 .prompt-block {
+            font-size: calc(0.75rem * var(--slide-scale));
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Make the flow diagram responsive */
+        #section-5 .flow-diagram {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Scale steps and arrows based on viewport */
+        @media (max-width: 1024px) {
+            #section-5 .flow-diagram div[style] {
+                min-width: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Allow wrapping on smaller screens */
+            #section-5 .devin-group-content,
+            #section-5 [style*="flex-direction: row"] {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+        }
+
+        /* Section 4: Tell Devin What You Want */
+        #section-5b {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+        }
+
+        #section-5b .section-content {
+            max-width: 1200px;
+            padding: 40px 20px;
+            padding-top: 4%;
+            margin-top: 0 !important;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        #section-5b .use-case-header {
+            display: none;
+        }
+
+        #section-5b .subsection {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        #section-5b .slide-columns {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            width: 95%;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        #section-5b .col-left {
+            flex: 3;
+        }
+
+        #section-5b .col-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #section-5b .subsection h3 {
+            font-size: calc(1.1rem * var(--slide-scale));
+            margin-bottom: calc(6px * var(--slide-scale));
+        }
+
+        #section-5b h3 {
+            font-size: calc(1.5rem * var(--slide-scale));
+            font-weight: 900;
+            margin-bottom: calc(20px * var(--slide-scale));
+            color: #1a3a5c;
+        }
+
+        #section-5b .col-right .right-section:last-child {
+            margin-top: 15px;
+        }
+
+        #section-5b .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-5b .prompt-block-wrapper,
+        #section-5b .right-prompt-wrapper {
+            position: relative;
+        }
+
+        #section-5b .prompt-block {
+            border-radius: 10px;
+            padding: 20px 22px;
+            font-size: 0.68rem;
+            line-height: 1.65;
+            text-align: left;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 62vh;
+            overflow-y: auto;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            letter-spacing: 0.01em;
+        }
+
+        #section-5b .prompt-block::before {
+            display: none !important;
+        }
+
+        #section-5b .prompt-block::-webkit-scrollbar {
+            width: 5px;
+        }
+        #section-5b .prompt-block::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #section-5b .prompt-block::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+        }
+
+        #section-5b .right-prompt-block {
+            border-radius: 8px;
+            padding: calc(14px * var(--slide-scale)) calc(18px * var(--slide-scale));
+            font-size: calc(0.68rem * var(--slide-scale));
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        #section-5b .prompt-block,
+        #section-5b .right-prompt-block {
+            background: #f5f5f0;
+            color: #3a3a3a;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-left: none;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+            border-radius: 10px;
+        }
+
+        #section-5b .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.04);
+            color: #999;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 0.58rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #section-5b .copy-btn:hover {
+            background: rgba(0,0,0,0.08);
+            color: #555;
+        }
+
+        #section-5b .right-section h3 {
+            font-size: calc(0.95rem * var(--slide-scale));
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-5b .right-instruction {
+            font-size: calc(0.72rem * var(--slide-scale));
+            color: #666;
+            margin-bottom: calc(10px * var(--slide-scale));
+            line-height: 1.5;
+        }
+
+        #section-5b .prompt-block[style*="padding-top: 30px"],
+        #section-5b .right-prompt-block[style*="padding-top: 30px"] {
+            padding-top: 30px !important;
+        }
+
+        /* Section 5: Use Case 2 - Web Scraping */
+        #section-6 {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+            margin-top: 0 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-6 .section-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 4%;
+            overflow: hidden;
+        }
+
+        #section-6 .use-case-header {
+            margin-bottom: 20px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        #section-6 .use-case-header .icon {
+            font-size: calc(2.5rem * var(--slide-scale));
+        }
+
+        #section-6 .use-case-header h2 {
+            font-size: calc(1.8rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-6 .use-case-header p {
+            font-size: calc(1rem * var(--slide-scale));
+            color: #666;
+        }
+
+        #section-6 .subsection {
+            margin-bottom: calc(20px * var(--slide-scale));
+            margin-top: calc(10px * var(--slide-scale));
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px 50px;
+            border: 1.5px solid rgba(0,0,0,0.08);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.6);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-6 .subsection h3 {
+            font-size: calc(1.3rem * var(--slide-scale));
+            margin-bottom: calc(15px * var(--slide-scale));
+        }
+
+        #section-6 .flow-diagram {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: calc(20px * var(--slide-scale)) 0;
+            margin-left: auto;
+            margin-right: auto;
+            gap: calc(15px * var(--slide-scale));
+        }
+
+        #section-6 .flow-step {
+            padding: calc(15px * var(--slide-scale));
+            min-width: calc(120px * var(--slide-scale));
+            width: auto !important;
+            display: inline-flex !important;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #section-6 .flow-step .icon {
+            font-size: calc(1.5rem * var(--slide-scale));
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-6 .flow-step p {
+            font-size: calc(0.8rem * var(--slide-scale));
+        }
+
+        #section-6 .flow-arrow {
+            font-size: calc(1.5rem * var(--slide-scale));
+        }
+
+        #section-6 .devin-work-group {
+            padding: calc(20px * var(--slide-scale)) calc(25px * var(--slide-scale));
+            margin: 0 calc(10px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-6 .devin-group-label {
+            position: absolute;
+            top: calc(-40px * var(--slide-scale));
+            left: 50%;
+            transform: translateX(-50%);
+            background: none !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            color: #1a3a5c;
+            font-size: calc(1.4rem * var(--slide-scale));
+            font-weight: 900;
+            white-space: nowrap;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        #section-6 .devin-group-content {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: calc(15px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-6 .devin-group-content .flow-step {
+            min-width: calc(185px * var(--slide-scale));
+            width: calc(185px * var(--slide-scale));
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #section-6 .flow-step,
+        #section-6 [style*="min-width"] {
+            min-width: 185px !important;
+            width: 185px !important;
+            padding: 15px 20px !important;
+            white-space: nowrap;
+        }
+
+        #section-6 .devin-group-content .flow-arrow {
+            display: inline-block !important;
+            width: auto !important;
+            flex-shrink: 0;
+        }
+
+        #section-6 .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-6 .prompt-block {
+            font-size: calc(0.75rem * var(--slide-scale));
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Make the flow diagram responsive */
+        #section-6 .flow-diagram {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Scale steps and arrows based on viewport */
+        @media (max-width: 1024px) {
+            #section-6 .flow-diagram div[style] {
+                min-width: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Allow wrapping on smaller screens */
+            #section-6 .devin-group-content,
+            #section-6 [style*="flex-direction: row"] {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+        }
+
+        /* Section 6: Tell Devin What You Want (Trade News) */
+        #section-6b {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+        }
+
+        #section-6b .section-content {
+            max-width: 1200px;
+            padding: 40px 20px;
+            padding-top: 4%;
+            margin-top: 0 !important;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        #section-6b .use-case-header {
+            display: none;
+        }
+
+        #section-6b .subsection {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        #section-6b .slide-columns {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            width: 95%;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        #section-6b .col-left {
+            flex: 3;
+        }
+
+        #section-6b .col-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #section-6b .subsection h3 {
+            font-size: calc(1.1rem * var(--slide-scale));
+            margin-bottom: calc(6px * var(--slide-scale));
+        }
+
+        #section-6b h3 {
+            font-size: calc(1.5rem * var(--slide-scale));
+            font-weight: 900;
+            margin-bottom: calc(20px * var(--slide-scale));
+            color: #1a3a5c;
+        }
+
+        #section-6b .col-right .right-section:last-child {
+            margin-top: 15px;
+        }
+
+        #section-6b .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-6b .prompt-block-wrapper,
+        #section-6b .right-prompt-wrapper {
+            position: relative;
+        }
+
+        #section-6b .prompt-block {
+            border-radius: 10px;
+            padding: 20px 22px;
+            font-size: 0.68rem;
+            line-height: 1.65;
+            text-align: left;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 62vh;
+            overflow-y: auto;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            letter-spacing: 0.01em;
+        }
+
+        #section-6b .prompt-block::before {
+            display: none !important;
+        }
+
+        #section-6b .prompt-block::-webkit-scrollbar {
+            width: 5px;
+        }
+        #section-6b .prompt-block::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #section-6b .prompt-block::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+        }
+
+        #section-6b .right-prompt-block {
+            border-radius: 8px;
+            padding: calc(14px * var(--slide-scale)) calc(18px * var(--slide-scale));
+            font-size: calc(0.68rem * var(--slide-scale));
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        #section-6b .prompt-block,
+        #section-6b .right-prompt-block {
+            background: #f5f5f0;
+            color: #3a3a3a;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-left: none;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+            border-radius: 10px;
+        }
+
+        #section-6b .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.04);
+            color: #999;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 0.58rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #section-6b .copy-btn:hover {
+            background: rgba(0,0,0,0.08);
+            color: #555;
+        }
+
+        #section-6b .right-section h3 {
+            font-size: calc(0.95rem * var(--slide-scale));
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-6b .right-instruction {
+            font-size: calc(0.72rem * var(--slide-scale));
+            color: #666;
+            margin-bottom: calc(10px * var(--slide-scale));
+            line-height: 1.5;
+        }
+
+        #section-6b .prompt-block[style*="padding-top: 30px"],
+        #section-6b .right-prompt-block[style*="padding-top: 30px"] {
+            padding-top: 30px !important;
+        }
+
+        /* Section 7: Use Case 3 - Email + Excel */
+        #section-7 {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+            margin-top: 0 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-7 .section-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 4%;
+            overflow: hidden;
+        }
+
+        #section-7 .use-case-header {
+            margin-bottom: 20px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        #section-7 .use-case-header .icon {
+            font-size: calc(2.5rem * var(--slide-scale));
+        }
+
+        #section-7 .use-case-header h2 {
+            font-size: calc(1.8rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-7 .use-case-header p {
+            font-size: calc(1rem * var(--slide-scale));
+            color: #666;
+        }
+
+        #section-7 .subsection {
+            margin-bottom: calc(20px * var(--slide-scale));
+            margin-top: calc(10px * var(--slide-scale));
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px 50px;
+            border: 1.5px solid rgba(0,0,0,0.08);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.6);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-7 .subsection h3 {
+            font-size: calc(1.3rem * var(--slide-scale));
+            margin-bottom: calc(15px * var(--slide-scale));
+        }
+
+        #section-7 .flow-diagram {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: calc(20px * var(--slide-scale)) 0;
+            margin-left: auto;
+            margin-right: auto;
+            gap: calc(15px * var(--slide-scale));
+        }
+
+        #section-7 .flow-step {
+            padding: calc(15px * var(--slide-scale));
+            min-width: calc(120px * var(--slide-scale));
+            width: auto !important;
+            display: inline-flex !important;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #section-7 .flow-step .icon {
+            font-size: calc(1.5rem * var(--slide-scale));
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-7 .flow-step p {
+            font-size: calc(0.8rem * var(--slide-scale));
+        }
+
+        #section-7 .flow-arrow {
+            font-size: calc(1.5rem * var(--slide-scale));
+        }
+
+        #section-7 .devin-work-group {
+            padding: calc(20px * var(--slide-scale)) calc(25px * var(--slide-scale));
+            margin: 0 calc(10px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-7 .devin-group-label {
+            position: absolute;
+            top: calc(-40px * var(--slide-scale));
+            left: 50%;
+            transform: translateX(-50%);
+            background: none !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            color: #1a3a5c;
+            font-size: calc(1.4rem * var(--slide-scale));
+            font-weight: 900;
+            white-space: nowrap;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        #section-7 .devin-group-content {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: calc(15px * var(--slide-scale));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-7 .devin-group-content .flow-step {
+            min-width: calc(220px * var(--slide-scale));
+            width: calc(220px * var(--slide-scale));
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #section-7 .devin-group-content .flow-arrow {
+            display: inline-block !important;
+            width: auto !important;
+            flex-shrink: 0;
+        }
+
+        #section-7 .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-7 .prompt-block {
+            font-size: calc(0.75rem * var(--slide-scale));
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Make the flow diagram responsive */
+        #section-7 .flow-diagram {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Scale steps and arrows based on viewport */
+        @media (max-width: 1024px) {
+            #section-7 .flow-diagram div[style] {
+                min-width: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Allow wrapping on smaller screens */
+            #section-7 .devin-group-content,
+            #section-7 [style*="flex-direction: row"] {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+        }
+
+        /* Section 8: Tell Devin What You Want (DSV C6 CDF) */
+        #section-7b {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+        }
+
+        #section-7b .section-content {
+            max-width: 1200px;
+            padding: 40px 20px;
+            padding-top: 4%;
+            margin-top: 0 !important;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        #section-7b .use-case-header {
+            display: none;
+        }
+
+        #section-7b .subsection {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        #section-7b .slide-columns {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            width: 95%;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        #section-7b .col-left {
+            flex: 3;
+        }
+
+        #section-7b .col-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #section-7b .subsection h3 {
+            font-size: calc(1.1rem * var(--slide-scale));
+            margin-bottom: calc(6px * var(--slide-scale));
+        }
+
+        #section-7b h3 {
+            font-size: calc(1.5rem * var(--slide-scale));
+            font-weight: 900;
+            margin-bottom: calc(20px * var(--slide-scale));
+            color: #1a3a5c;
+        }
+
+        #section-7b .col-right .right-section:last-child {
+            margin-top: 15px;
+        }
+
+        #section-7b .instruction {
+            font-size: calc(0.9rem * var(--slide-scale));
+            margin-bottom: calc(10px * var(--slide-scale));
+        }
+
+        #section-7b .prompt-block-wrapper,
+        #section-7b .right-prompt-wrapper {
+            position: relative;
+        }
+
+        #section-7b .prompt-block {
+            border-radius: 10px;
+            padding: 20px 22px;
+            font-size: 0.68rem;
+            line-height: 1.65;
+            text-align: left;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 62vh;
+            overflow-y: auto;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            letter-spacing: 0.01em;
+        }
+
+        #section-7b .prompt-block::before {
+            display: none !important;
+        }
+
+        #section-7b .prompt-block::-webkit-scrollbar {
+            width: 5px;
+        }
+        #section-7b .prompt-block::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #section-7b .prompt-block::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+        }
+
+        #section-7b .right-prompt-block {
+            border-radius: 8px;
+            padding: calc(14px * var(--slide-scale)) calc(18px * var(--slide-scale));
+            font-size: calc(0.68rem * var(--slide-scale));
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        #section-7b .prompt-block,
+        #section-7b .right-prompt-block {
+            background: #f5f5f0;
+            color: #3a3a3a;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-left: none;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+            border-radius: 10px;
+        }
+
+        #section-7b .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.04);
+            color: #999;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 0.58rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #section-7b .copy-btn:hover {
+            background: rgba(0,0,0,0.08);
+            color: #555;
+        }
+
+        #section-7b .right-section h3 {
+            font-size: calc(0.95rem * var(--slide-scale));
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-7b .right-instruction {
+            font-size: calc(0.72rem * var(--slide-scale));
+            color: #666;
+            margin-bottom: calc(10px * var(--slide-scale));
+            line-height: 1.5;
+        }
+
+        #section-7b .prompt-block[style*="padding-top: 30px"],
+        #section-7b .right-prompt-block[style*="padding-top: 30px"] {
+            padding-top: 30px !important;
+        }
+
+        /* Section 9: Ready to Try */
+        #section-8 {
+            background: #f5f7fa;
+            padding-top: 10px !important;
+            margin-top: 0 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-8 .section-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 1%;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        #section-8 .setup-header {
+            margin-bottom: 0;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        #section-8 .setup-header h2 {
+            font-size: calc(2.2rem * var(--slide-scale));
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+
+        #section-8 .setup-header p {
+            font-size: calc(1rem * var(--slide-scale));
+            color: #888;
+            margin-bottom: calc(40px * var(--slide-scale));
+        }
+
+        #section-8 .cards-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: calc(35px * var(--slide-scale));
+            margin-top: 3%;
+            width: 90%;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #section-8 .setup-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: calc(12px * var(--slide-scale));
+            padding: calc(28px * var(--slide-scale));
+            width: calc(280px * var(--slide-scale)) !important;
+            height: calc(260px * var(--slide-scale)) !important;
+            min-height: calc(260px * var(--slide-scale)) !important;
+            max-height: calc(260px * var(--slide-scale)) !important;
+            min-width: calc(280px * var(--slide-scale)) !important;
+            max-width: calc(280px * var(--slide-scale)) !important;
+            box-sizing: border-box;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        #section-8 .setup-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+        }
+
+        #section-8 .setup-card .card-label {
+            font-size: calc(1.1rem * var(--slide-scale));
+            color: #1a3a5c;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: calc(15px * var(--slide-scale));
+            padding-bottom: calc(10px * var(--slide-scale));
+            border-bottom: 2px solid rgba(42, 127, 255, 0.2);
+            display: inline-block;
+        }
+
+        #section-8 .setup-card .icon {
+            font-size: calc(1.5rem * var(--slide-scale));
+            margin-bottom: calc(12px * var(--slide-scale));
+        }
+
+        #section-8 .setup-card h3 {
+            font-size: calc(0.95rem * var(--slide-scale));
+            font-weight: 700;
+            color: #1a3a5c;
+            margin-bottom: calc(12px * var(--slide-scale));
+            line-height: 1.3;
+        }
+
+        #section-8 .setup-card p {
+            font-size: calc(0.78rem * var(--slide-scale));
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: calc(6px * var(--slide-scale));
+            text-align: left;
+        }
+
+        #section-8 .setup-card ul,
+        #section-8 .setup-card li {
+            text-align: left;
+        }
+
+        #section-8 .setup-card a {
+            font-size: calc(0.75rem * var(--slide-scale));
+            color: #2a7fff;
+            text-decoration: underline;
+            margin-top: calc(10px * var(--slide-scale));
+            display: inline-block;
+        }
+
+        #section-8 .setup-card .card-subtitle {
+            color: #2a7fff;
+            font-weight: 600;
+            font-size: calc(0.85rem * var(--slide-scale));
+            margin-bottom: calc(8px * var(--slide-scale));
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection('section-1')" title="Meet Devin"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-2')" title="What is Devin?"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-5')" title="Use Case 1"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-5b')" title="Tell Devin What You Want"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-6')" title="Use Case 2"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-6b')" title="Tell Devin What You Want (Trade News)"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-7')" title="Use Case 3"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-7b')" title="Tell Devin What You Want (DSV C6 CDF)"></div>
+        <div class="nav-dot" onclick="scrollToSection('section-8')" title="Ready to Try"></div>
+    </div>
+
+    <!-- Section 1: Title Slide -->
+    <section id="section-1" class="slide">
+        <div class="slide-content">
+            <h1>Meet Devin</h1>
+            <div class="subtitle">Your Dedicated AI Agent</div>
+            <div class="tagline">While you grab your coffee ☕, Devin gets it done.</div>
+            <button class="get-started-btn" onclick="scrollToSection('section-2')">Get Started</button>
+        </div>
+        <div class="signature">Doreen Cai</div>
+    </section>
+
+    <!-- Section 2: What is Devin -->
+    <section class="slide slide-2" id="section-2">
+        <div class="slide-inner s2-inner">
+            <div class="s2-title">
+                <h2>What is Devin?</h2>
+                <p>The AI that doesn't just assist — it executes.</p>
+            </div>
+
+            <div class="s2-spectrum-card">
+                <div class="s2-axis">
+                    <span>Q&amp;A</span>
+                    <span>Assist</span>
+                    <span>Execute</span>
+                </div>
+                <div class="s2-bar-row">
+                    <span class="s2-bar-label">AskDell</span>
+                    <div class="s2-bar-track"><div class="s2-bar bar-ask"></div></div>
+                </div>
+                <div class="s2-bar-row">
+                    <span class="s2-bar-label">Copilot</span>
+                    <div class="s2-bar-track"><div class="s2-bar bar-cop"></div></div>
+                </div>
+                <div class="s2-bar-row">
+                    <span class="s2-bar-label devin-label">Devin</span>
+                    <div class="s2-bar-track"><div class="s2-bar bar-dev"></div></div>
+                </div>
+            </div>
+
+            <div class="s2-cards-row">
+                <div class="s2-card-group">
+                    <div class="s2-float-icons float-left">
+                        <span class="float-icon fi-1">&#x1F4AC;</span>
+                        <span class="float-icon fi-2">&#x270F;</span>
+                        <span class="float-icon fi-3">&#x1F4D3;</span>
+                    </div>
+                    <div class="s2-card card-ask">
+                        <div class="s2-card-name">AskDell &amp; Copilot</div>
+                        <div class="s2-card-action">&#x1F4A1; Assist You</div>
+                        <div class="s2-card-desc">AI helps you do it better and faster</div>
+                    </div>
+                </div>
+
+                <div class="s2-card-group card-group-devin">
+                    <div class="s2-card card-dev">
+                        <div class="s2-card-name">Devin</div>
+                        <div class="s2-card-action">&#x1F916; Do It for You</div>
+                        <div class="s2-card-desc">AI gets the job done while you step away</div>
+                    </div>
+                    <div class="s2-float-icons float-right">
+                        <div class="tool-node tn-1"><span class="tn-circle tc-outlook"><div class="icon-outlook"><div class="env-body"></div><div class="env-flap"></div></div></span><span class="tn-name">Outlook</span></div>
+                        <div class="tool-node tn-2"><span class="tn-circle tc-teams"><div class="icon-teams"><div class="tm-box tm-back"></div><div class="tm-box tm-front"></div></div></span><span class="tn-name">Teams</span></div>
+                        <div class="tool-node tn-3"><span class="tn-circle tc-files"><div class="icon-files"><div class="fl-body"></div><div class="fl-fold"></div></div></span><span class="tn-name">Files</span></div>
+                        <div class="tool-node tn-4"><span class="tn-circle tc-excel"><div class="icon-excel"><div class="xl-grid"></div></div></span><span class="tn-name">Excel</span></div>
+                        <div class="tool-node tn-5"><span class="tn-circle tc-web"><div class="icon-web"><div class="wb-globe"></div></div></span><span class="tn-name">Web</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-5').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 3: Use Case 1 - Jira Dashboard -->
+    <section id="section-5" class="slide">
+        <div class="section-content">
+            <div class="use-case-header">
+                <div class="icon">📊</div>
+                <h2>Use Case 1: Jira Defects → Visual Dashboard</h2>
+                <p>From a list of defect IDs to a polished, interactive dashboard — in minutes.</p>
+            </div>
+
+            <div class="subsection">
+                <div class="flow-diagram" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 15px 0;">
+
+                    <!-- ROW 1: User action -->
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <div style="background: white; border-radius: 16px; padding: 15px 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 140px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 6px;">📝</div>
+                            <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">You send defect IDs</p>
+                        </div>
+                    </div>
+
+                    <!-- DOWN ARROW from user to Devin -->
+                    <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(180deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); display: inline-block; transform: rotate(90deg); flex-shrink: 0; margin: -5px 0;">❯</span>
+
+                    <!-- ROW 2: Devin's work -->
+                    <div style="position: relative; border: 2px solid rgba(42,127,255,0.2); border-radius: 20px; padding: 40px 30px 20px 30px; background: linear-gradient(135deg, rgba(42,127,255,0.05), rgba(26,58,92,0.08)); box-shadow: 0 4px 20px rgba(42,127,255,0.12);">
+
+                        <!-- Label -->
+                        <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: #1a3a5c; font-size: 1.3rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; background: none; border: none; padding: 0;">DEVIN DOES THE WORK</div>
+
+                        <!-- Three steps in a HORIZONTAL row -->
+                        <div style="display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 12px;">
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 175px; width: 175px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">🔗</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Reads Jira</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 175px; width: 175px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">🔍</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Content Analyzed</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 175px; width: 175px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">📊</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Dashboard Generated</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-5b').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 4: Tell Devin What You Want -->
+    <section id="section-5b" class="slide">
+        <div class="section-content">
+            <div class="subsection">
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 25px; color: #1a3a5c;">Tell Devin What You Want 💬</h3>
+                <div class="slide-columns">
+                    <div class="col-left">
+                        <div class="prompt-block-wrapper">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                            <div class="prompt-block" style="padding-top: 30px;"><pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; margin: 0; text-align: left;"><b><u>Please read the following defects from https://jira.dell.com
+and generate an HTML visual dashboard.</u></b>
+
+Connection: Bearer token authentication, disable SSL verification.
+Read Jira credentials from: C:\Secure_creds\jira_token.txt
+Line 1 = username, Line 2 = personal access token.
+Use the token directly for Bearer authentication.
+IMPORTANT: Do NOT print, display, or log the credentials anywhere.
+
+<b><u>Defect list:</u></b>
+MAV-709197, MAV-711009, MAV-734490, MAV-753726, MAV-756504,
+MAV-756506, MAV-777749, MAV-775775
+
+<b><u>Dashboard requirements:</u></b>
+1. Summary cards at the top: Total / Completed / Unresolved
+   (Total card should be visually distinct from Completed/Unresolved)
+2. Details Table with filters and columns as below:
+   Filters:
+   - Resolution filter: All / Done / Cancelled / Unresolved
+   - Priority filter: All / P0 / P1 / P2 / P3 / P4 / P5 / P6
+   Columns:
+   - Defect ID: clickable link to Jira detail page
+   - Issue Title
+   - Priority: badge style with icons, use these exact hex colors:
+     P0 - Highest: ⬆⬆ #f4a0a0 (soft red)
+     P1 - Urgent:  ⚡ #f5c5a3 (soft orange)
+     P2 - Very High: ⬆ #f5dca3 (soft gold)
+     P3 - High: ↑ #f5f0a3 (soft yellow)
+     P4 - Medium: — #a3f5b7 (soft green)
+     P5 - Low: ↓ #a3d5f5 (soft blue)
+     P6 - Suggestion: ⬇⬇ #c5a3f5 (soft purple)
+   - Resolution: color-coded text:
+     Done = green
+     Unresolved = red
+     Cancelled = blue
+   - Aging Days:
+     Unresolved = today - created date
+     Done / Cancelled = resolved date - created date
+   - Issue Summary:
+     Read BOTH the title AND description to generate one sentence.
+     The title tells you WHAT went wrong. The description has specific details.
+
+     Rules:
+     - "ODW 1.0 Production" is the ENVIRONMENT, NOT the affected system.
+       Never say "ODW failed" or "wrong data in ODW".
+     - The affected system is in the TITLE: GTM, EXP CI, IMP CI, GSO, CDARS, BOM.
+     - Always specify WHAT failed in WHICH system.
+       "APJ EXP CI Failed to Generate in GTM" NOT "GTM failed to generate"
+     - Include wrong vs expected values from description
+       (e.g. COO shows CN instead of MY)
+     - Include ASN/order numbers from description
+     - Do NOT include "OTDTC" in the summary.
+       It is an internal program code, not meaningful to readers.
+     - Do NOT use the arrow character → inside any regex pattern in the code.
+       It causes "bad character range" errors. Use plain text "-&gt;" instead,
+       or avoid regex on special characters entirely.
+
+     Examples of GOOD summaries:
+     ✅ "APJ EXP CI failed to generate in GTM for FR-21 order (ASN: THNFRA20HAS)"
+     ✅ "Chassis(1DC2Y) and SSD(4PF9M) missing in BOM, causing FGID validation failure"
+     ✅ "GSO substitute mapping (GDGT0-&gt;3J11Y, 4N59R-&gt;72299) mismatched with ODW PD"
+     ✅ "Wrong COO in EXP/IMP CI: showing CN instead of MY (ASN: AD00229466)"
+     ✅ "Rollup is Wrong in EXP CI: MSE/KB not rolled up to base item (ASN: AD00229466)"
+     ✅ "No data in CDARS for CC4X FGA orders, FGID attributes [HBItem] missing"
+
+     Examples of BAD summaries (DO NOT write like this):
+     ❌ "System anomaly, affecting normal operation"
+     ❌ "System error in GSO"
+     ❌ "CDARS data issue"
+     ❌ "ODW processing failed"
+     ❌ "GTM failed to generate"
+     ❌ "Wrong data in ODW"
+     ❌ "OTDTC GTM APJ EXP CI Failed to Generate
+
+⚠️ IMPORTANT: Do NOT open the HTML file in the browser automatically.
+Only open the dashboard in the browser AFTER you have verified that:
+1. All defects were fetched successfully (no [ERROR] Unknown in summary)
+2. The HTML file is fully generated with correct data
+3. All summary cards, filters, and table data are populated correctly
+If there are any errors, fix them first and re-run. Only open the
+final error-free version in the browser.</pre></div>
+                        </div>
+                    </div>
+                    <div class="col-right">
+                        <div class="right-section">
+                            <h3>💾 Save as a Reusable Skill</h3>
+                            <p class="right-instruction">Once the dashboard looks good, save the workflow so you never type the long prompt again.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">Please save this as a Devin skill called "Generate Jira Dashboard".
+So next time I just send a list of defect IDs and you generate
+the dashboard with the same requirements as above.</div>
+                            </div>
+                        </div>
+                        <div class="right-section">
+                            <h3>⚡ Next Time You Need It</h3>
+                            <p class="right-instruction">Just add your new Jira defect IDs and invoke the saved skill with a slash command.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">MAV-775310, MAV-776499, MAV-774305 /Generate Jira Dashboard</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-6').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 5: Use Case 2 - Web Scraping -->
+    <section id="section-6" class="slide">
+        <div class="section-content">
+            <div class="use-case-header">
+                <div class="icon">📰</div>
+                <h2>Use Case 2: Web Scraping → News Briefing Email</h2>
+                <p>From multiple news websites to a professional briefing email — in one message.</p>
+            </div>
+
+            <div class="subsection">
+                <div class="flow-diagram" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 15px 0;">
+
+                    <!-- ROW 1: User action -->
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <div style="background: white; border-radius: 16px; padding: 15px 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 140px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 6px;">💬</div>
+                            <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">You say "Trade news"</p>
+                        </div>
+                    </div>
+
+                    <!-- DOWN ARROW from user to Devin -->
+                    <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(180deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); display: inline-block; transform: rotate(90deg); flex-shrink: 0; margin: -5px 0;">❯</span>
+
+                    <!-- ROW 2: Devin's work -->
+                    <div style="position: relative; border: 2px solid rgba(42,127,255,0.2); border-radius: 20px; padding: 40px 30px 20px 30px; background: linear-gradient(135deg, rgba(42,127,255,0.05), rgba(26,58,92,0.08)); box-shadow: 0 4px 20px rgba(42,127,255,0.12);">
+
+                        <!-- Label -->
+                        <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: #1a3a5c; font-size: 1.3rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; background: none; border: none; padding: 0;">DEVIN DOES THE WORK</div>
+
+                        <!-- Four steps in a HORIZONTAL row -->
+                        <div style="display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 12px;">
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 185px; width: 185px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">🌐</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Reads News Websites</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 185px; width: 185px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">🔍</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Finds Targeted Content</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 185px; width: 185px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">📝</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Generates Brief</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 185px; width: 185px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">📧</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Delivers via Outlook</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-7').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 6: Tell Devin What You Want (Trade News) -->
+    <section id="section-6b" class="slide">
+        <div class="section-content">
+            <div class="subsection">
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 25px; color: #1a3a5c;">Tell Devin What You Want 💬</h3>
+                <div class="slide-columns">
+                    <div class="col-left">
+                        <div class="prompt-block-wrapper">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                            <div class="prompt-block" style="padding-top: 30px;"><pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; margin: 0; text-align: left;">First, connect to my Outlook.
+I am a Dell internal user, no external authentication needed.
+Please use Outlook COM automation (my Outlook client is installed).
+
+<b><u>Step 1: Scrape this week's trade &amp; tariff news from the sources below</u></b>
+Visit these websites and collect this week's headlines related to
+China import/export, tariffs, customs policy, trade compliance.
+
+Sources in priority order (list news in this order):
+- https://www.mofcom.gov.cn (中国商务部)
+- https://www.singlewindow.cn/#/ (中国国际贸易单一窗口)
+- http://www.customs.gov.cn (中国海关总署)
+- http://www.safe.gov.cn (国家外汇管理局)
+- http://www.chinatax.gov.cn (国家税务总局)
+- https://www.reuters.com/business/trade
+- https://www.trade.gov (U.S. trade)
+- https://www.wcoomd.org (World Customs Organization)
+- https://www.wto.org (World Trade Organization)
+- https://www.icontainers.com/news
+- https://www.supplychaindive.com
+
+ONLY use the websites listed above. Do NOT add any other sources.
+If a website has no relevant trade news this week, skip it.
+
+<b><u>Step 2: Summarize the news with the requirements below</u></b>
+Pick the top 8-12 most relevant news items for a Dell supply chain
+trade team. For each item, provide:
+- Headline
+- One sentence summary in English
+- One sentence summary in Chinese (中文翻译)
+- Direct link to the specific article (NOT the homepage)
+
+IMPORTANT: When translating Chinese financial figures to English,
+亿 = 100 million, NOT 1 billion.
+So 1333.7亿 = 133.37 billion, NOT 1333.7 billion.
+Always convert correctly.
+
+Order the news by source priority: Chinese government sources first,
+then international sources.
+
+<b><u>Step 3: Draft an email in HTML format with the requirements below</u></b>
+- To: Doreen.Cai@Dell.com
+- Subject: Weekly Trade &amp; Tariff News Briefing - [This Week's Monday] to [Today's Date]
+- Body starts with (ABOVE the banner):
+Hi Team,
+Please find below this week's trade &amp; tariff news briefing:
+
+- Header banner: "Weekly Trade &amp; Tariff Briefing" with date range,
+dark blue (#1a3a5c) background, white text
+
+- Each news item in a card-style box with light gray border,
+slight shadow, rounded corners, padding
+
+- Source badge: small colored tag next to headline,
+do NOT use red. Use these colors:
+MOFCOM = #2c5f8a (dark blue)
+Customs = #3a7d6e (teal)
+SAFE = #c4883a (amber)
+China Tax = #6a5c8a (purple)
+Reuters = #4a80b0 (steel blue)
+WCO = #5a8a5a (forest green)
+WTO = #7a7a7a (gray)
+Supply Chain Dive = #5a7a8a (slate)
+iContainers = #8a6a4a (brown)
+Trade.gov = #4a6a8a (navy)
+
+- Headline: bold, slightly larger font
+- English summary: dark gray
+- Chinese summary: lighter gray, slightly smaller font
+
+- Article link format: use 🔗 icon followed by the URL,
+both wrapped in one clickable &lt;a&gt; tag, blue color, underlined.
+If URL is too long, truncate display to 60 characters
+but keep full URL in href.
+Do NOT use "Read more →" text.
+Do NOT leave any href empty or "#".
+
+- Font: Segoe UI, Microsoft YaHei, sans-serif
+- Footer: "Generated by Devin | Dell Supply Chain Trade Team"
+
+- Make sure Chinese characters display correctly:
+Use &lt;meta http-equiv="Content-Type" content="text/html; charset=utf-8"&gt;
+Use mail.BodyFormat = 2 (olFormatHTML)
+Set font-family to include Microsoft YaHei
+
+- Do NOT add any signature
+- Do NOT send automatically
+- Must OPEN the email draft window in Outlook using Display() method
+so I can see it on screen, review, and decide whether to send.
+
+Do NOT display my credentials anywhere.</pre></div>
+                        </div>
+                    </div>
+                    <div class="col-right">
+                        <div class="right-section">
+                            <h3>💾 Save as a Reusable Skill</h3>
+                            <p class="right-instruction">Once the briefing looks good, save the workflow so you never type the long prompt again.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">Please save this as a Devin skill called "Weekly Trade and Tariff News Briefing".
+So next time I can invoke this skill and it will automatically
+perform these steps with the same requirements as above.</div>
+                            </div>
+                        </div>
+                        <div class="right-section">
+                            <h3>⚡ Next Time You Need It</h3>
+                            <p class="right-instruction">Just invoke the saved skill with a slash command.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">Trade news /Weekly-Trade-and-Tariff-News-Briefing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-7').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 7: Use Case 3 - Email + Excel -->
+    <section id="section-7" class="slide">
+        <div class="section-content">
+            <div class="use-case-header">
+                <div class="icon">📑</div>
+                <h2>Use Case 3: Incoming Files → Auto-Processed Results</h2>
+                <p>From raw files to the results you need — fully automated.</p>
+            </div>
+
+            <div class="subsection">
+                <div class="flow-diagram" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 15px 0;">
+
+                    <!-- ROW 1: User action -->
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <div style="background: white; border-radius: 16px; padding: 15px 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 140px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 6px;">💬</div>
+                            <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">You say "Process received files"</p>
+                        </div>
+                    </div>
+
+                    <!-- DOWN ARROW from user to Devin -->
+                    <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(180deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); display: inline-block; transform: rotate(90deg); flex-shrink: 0; margin: -5px 0;">❯</span>
+
+                    <!-- ROW 2: Devin's work -->
+                    <div style="position: relative; border: 2px solid rgba(42,127,255,0.2); border-radius: 20px; padding: 40px 30px 20px 30px; background: linear-gradient(135deg, rgba(42,127,255,0.05), rgba(26,58,92,0.08)); box-shadow: 0 4px 20px rgba(42,127,255,0.12);">
+
+                        <!-- Label -->
+                        <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: #1a3a5c; font-size: 1.3rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; background: none; border: none; padding: 0;">DEVIN DOES THE WORK</div>
+
+                        <!-- Three steps in a HORIZONTAL row -->
+                        <div style="display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 12px;">
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 220px; width: 220px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">📧</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Retrieves Files</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 220px; width: 220px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">📊</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Processes & Generates Report</p>
+                            </div>
+
+                            <span style="font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #2a7fff, #1a5fd0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; filter: drop-shadow(0 3px 6px rgba(42,127,255,0.4)); flex-shrink: 0;">❯</span>
+
+                            <div style="background: white; border-radius: 16px; padding: 15px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; min-width: 220px; width: 220px; white-space: nowrap;">
+                                <div style="font-size: 1.5rem; margin-bottom: 6px;">✉️</div>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin: 0; color: #333;">Delivers Results</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-7b').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 8: Tell Devin What You Want (DSV C6 CDF) -->
+    <section id="section-7b" class="slide">
+        <div class="section-content">
+            <div class="subsection">
+                <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 25px; color: #1a3a5c;">Tell Devin What You Want 💬</h3>
+                <div class="slide-columns">
+                    <div class="col-left">
+                        <div class="prompt-block-wrapper">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                            <div class="prompt-block" style="padding-top: 30px;"><pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; margin: 0; text-align: left;">First, connect to my Outlook.
+I am a Dell internal user, no external authentication needed.
+Please use Outlook COM automation (my Outlook client is installed).
+
+<b><u>Download email attachments:</u></b>
+• Find the most recent email THIS MONTH
+from: Color Zou - DSV
+subject contains: "CCC6 CDF report update"
+• Save ALL attachments from that email to:
+C:\Users\Doreen_Cai\OneDrive - Dell Technologies\Desktop\CDF Reports
+
+<b><u>Process data according to the requirements below:</u></b>
+• Open both downloaded attachments
+• In each file, find the sheets for LAST MONTH's Import AND Export data.
+Sheet naming varies between files, examples:
+Import: "Aug.26-Import" or "Aug Material Import"
+Export: "Aug.26-Export" or "Aug Material Export"
+Look for sheets containing last month's name + "Import" or "Export"
+• The two files have different header row positions:
+File A (filename ends with "piece part"): headers in Row 1
+File B (the other one): headers in Row 3
+• Read data from all matching sheets, skip to the correct header row
+• Merge ALL Import and Export rows into ONE single sheet called "All Data"
+• Keep only ONE set of column headers
+• Save the new file in the same folder:
+C:\Users\Doreen_Cai\OneDrive - Dell Technologies\Desktop\CDF Reports
+• Add a new sheet called "Summary"
+• Column F contains Import/Export indicator
+• Column L contains USD amounts (in TEXT format — must convert to
+numeric first by removing commas, dollar signs, spaces, etc.)
+• Calculate and display:
+Total Import Amount (USD)
+Total Export Amount (USD)
+• Format the summary as a clean table:
+| Type | Total Amount (USD) |
+| Import | $xxx,xxx.xx |
+| Export | $xxx,xxx.xx |
+
+<b><u>Draft an email with the result:</u></b>
+• To: Doreen.Cai@Dell.com
+• Subject: DSV C6 CDF Merged Import & Export Report - [Last Month Name] [Year]
+• Body:
+Hi Doreen,
+Please find attached the DSV C6 CDF Merged Import & Export Report
+for [Last Month Name] [Year].
+Summary:
+Total Import Amount: $xxx,xxx.xx
+Total Export Amount: $xxx,xxx.xx
+• Use my default Outlook signature
+• Attach the merged Excel file
+• Do NOT send automatically.
+Open the email as a draft in Outlook so I can review and click Send myself.
+
+Do NOT display my credentials anywhere.</pre></div>
+                        </div>
+                    </div>
+                    <div class="col-right">
+                        <div class="right-section">
+                            <h3>💾 Save as a Reusable Skill</h3>
+                            <p class="right-instruction">Once the report looks good, save the workflow so you never type the long prompt again.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">Please save this as a Devin skill called "DSV C6 CDF Import/Export Report".
+So next time I can invoke this skill and it will automatically
+perform these steps with the same requirements as above.</div>
+                            </div>
+                        </div>
+                        <div class="right-section">
+                            <h3>⚡ Next Time You Need It</h3>
+                            <p class="right-instruction">Just invoke the saved skill with a slash command.</p>
+                            <div class="right-prompt-wrapper">
+                                <button class="copy-btn" onclick="copyPrompt(this)">📋 Copy</button>
+                                <div class="right-prompt-block" style="padding-top: 30px;">Process received files /DSV C6 CDF Import/Export Report</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down-arrow" onclick="document.querySelector('#section-8').scrollIntoView({behavior:'smooth'})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(80,80,80,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 9: Ready to Try -->
+    <section id="section-8" class="slide">
+        <div class="section-content">
+            <div class="setup-header">
+                <h2>Ready to Try?</h2>
+                <p>Set up once, automate forever. 🚀</p>
+            </div>
+
+            <div class="cards-row">
+                <!-- Card 1: Step 1 -->
+                <div class="setup-card">
+                    <div class="card-label">Step 1</div>
+                    <div class="icon">⬇️</div>
+                    <h3>Install & Register Devin</h3>
+                    <p>• Install Devin from the Company Portal</p>
+                    <p>• Register your account</p>
+                    <a href="https://dell.sharepoint.com/sites/Windsurf/SitePages/Onboarding%20Windsurf.aspx#installing-windsurf-ide" target="_blank">📎 Onboarding Guide</a>
+                </div>
+
+                <!-- Card 2: Step 2 -->
+                <div class="setup-card">
+                    <div class="card-label">Step 2</div>
+                    <div class="icon">⬇️</div>
+                    <h3>Install Python</h3>
+                    <p>Install Python from the Company Portal</p>
+                </div>
+
+                <!-- Card 3: Pro Tip -->
+                <div class="setup-card">
+                    <div class="card-label">Pro Tip</div>
+                    <div class="icon">💡</div>
+                    <h3>AskDell / Copilot + Devin</h3>
+                    <div class="card-subtitle">= Perfect Combo</div>
+                    <p style="margin-top: calc(15px * var(--slide-scale));">Use AskDell or Copilot to help generate your Devin prompts.<br>— they think, Devin does.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Global text scaling system
+        function calculateSlideScale() {
+            const slides = document.querySelectorAll('.slide');
+            const baseDesignWidth = 1200;
+
+            slides.forEach(slide => {
+                const actualSlideWidth = slide.offsetWidth;
+                const scaleFactor = actualSlideWidth / baseDesignWidth;
+                slide.style.setProperty('--slide-scale', scaleFactor);
+            });
+        }
+
+        // Calculate on page load
+        window.addEventListener('load', calculateSlideScale);
+
+        // Recalculate on window resize
+        window.addEventListener('resize', calculateSlideScale);
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Update active navigation dot on scroll
+        const sections = document.querySelectorAll('.slide');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active class from all dots
+                    navDots.forEach(dot => dot.classList.remove('active'));
+                    
+                    // Add active class to corresponding dot
+                    const sectionId = entry.target.id;
+                    const activeDot = document.querySelector(`.nav-dot[onclick="scrollToSection('${sectionId}')"]`);
+                    if (activeDot) {
+                        activeDot.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Scroll-down arrow functionality - scroll to next section
+        document.querySelectorAll('.scroll-down-arrow').forEach(arrow => {
+            arrow.addEventListener('click', function() {
+                const currentSection = this.closest('.slide');
+                const nextSection = currentSection.nextElementSibling;
+                if (nextSection && nextSection.classList.contains('slide')) {
+                    nextSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Copy prompt functionality
+        function copyPrompt(btn) {
+            const wrapper = btn.parentElement;
+            const block = wrapper.querySelector('.prompt-block') || wrapper.querySelector('.right-prompt-block');
+            if (!block) return;
+            const text = block.innerText || block.textContent;
+            // Try modern clipboard API first
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    btn.textContent = '✅ Copied!';
+                    setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+                }).catch(() => {
+                    fallbackCopy(text, btn);
+                });
+            } else {
+                fallbackCopy(text, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            // Fallback for file:// protocol or older browsers
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+            } catch (e) {
+                btn.textContent = '❌ Failed';
+                setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
